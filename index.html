@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surprise untuk Citra 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff0f6;
+    --card:#fff;
+    --accent:#ff77a9;
+    --accent-2:#ff4d86;
+    --muted:#8a6b7a;
+    --glass: rgba(255,255,255,0.6);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,120,150,0.06), transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(255,200,220,0.05), transparent 20%),
+      var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .stage{
+    width:100%;
+    max-width:720px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,253,0.95));
+    border-radius:18px;
+    box-shadow: 0 10px 40px rgba(200,80,120,0.12);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .logo{
+    width:64px;
+    height:64px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:700;
+    font-size:22px;
+    box-shadow: 0 6px 18px rgba(255,80,140,0.18);
+    font-family: "Great Vibes";
+  }
+  h1{margin:0;font-size:20px;color:#6b2240}
+  p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:18px;
+    margin-top:14px;
+    box-shadow: 0 6px 20px rgba(120,50,80,0.06);
+  }
+
+  .center{display:flex;align-items:center;justify-content:center}
+
+  .btn{
+    display:inline-block;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    transition:transform .15s ease, box-shadow .15s;
+    user-select:none;
+  }
+  .btn:active{transform:translateY(2px)}
+  .btn-ayo{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+  .btn-ghost{background:transparent;border:1px solid rgba(200,100,140,0.12);color:var(--accent-2)}
+  .btn-yes{background: #6ee7b7;color:#034d36}
+  .btn-no{background: #ffd1dc;color:#6b2140}
+  .btn-accept{background:linear-gradient(90deg,#ff8db3,#ff557f); color:white; padding:12px 20px}
+  .btn-decline{background:#f8d1db;color:#6b2140}
+  .small{font-size:13px;padding:8px 12px;border-radius:10px}
+
+  .hidden{display:none}
+  .flow-step{transition:opacity .25s ease, transform .25s ease}
+  .flow-step.enter{opacity:1; transform:translateY(0)}
+  .flow-step.leave{opacity:0; transform:translateY(8px)}
+
+  input[type="number"]{
+    width:120px;padding:10px;border-radius:10px;border:1px solid #f0cbd6;font-weight:600;
+    text-align:center;font-size:16px;
+  }
+
+  .note{font-size:13px;color:#7b4a5a;margin-top:8px}
+
+  /* falling hearts */
+  .hearts{
+    pointer-events:none;
+    position:absolute;inset:0;overflow:hidden;
+  }
+  .heart{
+    position:absolute; width:32px;height:32px; transform:translateY(-10vh) rotate(0deg);
+    background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0.2)), linear-gradient(180deg,#ff8db3 0%, #ff557f 100%);
+    clip-path: path("M16 29s-13-7.2-13-17.4C3 5.1 7.6 2 11.6 2 14.1 2 16 4 16 4s1.9-2 4.4-2C28.4 2 33 5.1 33 11.6 33 21.8 16 29 16 29z");
+    opacity:0.9; border-radius:6px; transform-origin:center;
+    filter: drop-shadow(0 8px 18px rgba(255,80,140,0.12));
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    from {transform: translateY(-10vh) rotate(0deg); opacity:1}
+    to {transform: translateY(110vh) rotate(360deg); opacity:0}
+  }
+
+  footer{margin-top:14px;color:#7a4659;font-size:13px;text-align:center}
+  .owner-note{margin-top:10px;font-size:13px;color:#6b2140;background:linear-gradient(90deg,rgba(255,237,243,0.6), rgba(255,245,246,0.6));padding:10px;border-radius:10px}
+
+  /* responsive */
+  @media (max-width:420px){
+    .logo{width:56px;height:56px}
+    .stage{padding:18px}
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="hearts" id="hearts"></div>
+
+    <header>
+      <div class="logo">F</div>
+      <div>
+        <h1>Eh Hallo — Kenalin Aku Bot Terpintar</h1>
+        <p class="lead">Aku buatan Frogzz • Main Tebak Tebakan yuk 💌</p>
+      </div>
+      <div style="margin-left:auto" class="center">
+        <button id="musicBtn" class="btn btn-ghost small">Play Music</button>
+      </div>
+    </header>
+
+    <div class="card" id="mainCard">
+      <!-- STEP: AYO -->
+      <div id="step-ayo" class="flow-step enter">
+        <p style="font-size:16px;margin:0 0 10px">Mau main tebakan romantis gak?</p>
+        <div class="center">
+          <button id="btnAyo" class="btn btn-ayo">AYO 💘</button>
+        </div>
+      </div>
+
+      <!-- STEP: TEBAK NAMA -->
+      <div id="step-tebak" class="flow-step hidden">
+        <p><strong>Aku Tebak Nama Kamu Citra Kan?</strong></p>
+        <p style="margin:6px 0 12px;color:var(--muted)">
+          Kamu Tau Ga Arti Citra Dalam Islam: Imej, gambaran, berpenampilan sederhana... didoakan agar kelak menjadi wanita yang bersahaja dan apa adanya.
+        </p>
+        <div style="display:flex;gap:10px">
+          <button id="btnYesName" class="btn btn-yes">YA</button>
+          <button id="btnNoName" class="btn btn-no">SALAH</button>
+        </div>
+      </div>
+
+      <!-- STEP: SALAH -> JANGAN BOHONG -->
+      <div id="step-jangan" class="flow-step hidden">
+        <p style="font-weight:700;color:#6b2140">JANGAN BOHONG — AYO KLIK YA</p>
+        <div style="margin-top:8px" class="center">
+          <button id="btnForcedYes" class="btn btn-yes">YA</button>
+        </div>
+      </div>
+
+      <!-- STEP: HAPPY BIRTHDAY -->
+      <div id="step-bday" class="flow-step hidden">
+        <p style="font-family:'Great Vibes', serif; font-size:28px; margin:0 0 6px">JANGAB BOHONG</p>
+        <p style="margin:0 0 12px">BOHONG DOSA LOH CANTIK</p>
+        <div class="note">Scroll ke bawah untuk lanjut ya...</div>
+      </div>
+
+      <!-- STEP: ARMA PERCENT -->
+      <div id="step-percent" class="flow-step hidden" style="margin-top:10px">
+        <p><strong>Apakah Kamu Kenal Arma?</strong></p>
+        <p class="note">Berapakah persen kamu menyukainya? (Masukkan angka, contoh: 100)</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <input id="percentInput" type="number" min="0" max="100" placeholder="100">
+          <button id="btnSubmitPercent" class="btn small btn-ayo">MASUKAN</button>
+        </div>
+        <p id="percentNote" class="note hidden"></p>
+      </div>
+
+      <!-- STEP: OFFER TO BE BF -->
+      <div id="step-offer" class="flow-step hidden" style="margin-top:12px">
+        <p id="offerText"><strong>Yeyyy!</strong> Kamu tau gak, dia yang kamu kenal itu menyukaimu. Dia berharap tapi malu mengungkapkan. Kira-kira mau gak jadi pacar dia?</p>
+        <div style="display:flex;gap:12px;margin-top:10px">
+          <button id="btnAccept" class="btn btn-accept">TERIMA</button>
+          <button id="btnDecline" class="btn btn-decline">TOLAK</button>
+        </div>
+        <div id="ownerNote" class="owner-note hidden"></div>
+      </div>
+
+      <!-- STEP: FINAL MESSAGES -->
+      <div id="step-final" class="flow-step hidden" style="margin-top:12px">
+        <p id="finalText" style="font-weight:700"></p>
+        <p class="note">Kalau klik TERIMA akan membuka WhatsApp. Jika mau ganti nomor, buka file HTML dan ubah link WA di script.</p>
+      </div>
+
+    </div>
+
+    <footer>
+      <div style="font-size:13px">Didesain oleh Frogzz • Untuk Citra dengan ♡</div>
+    </footer>
+  </div>
+<!-- 💿 Pemutar musik tersembunyi -->
+<!-- 💿 Audio player otomatis -->
+<audio id="bgMusic" autoplay loop preload="auto" style="display:none">
+  <source src="https://i.top4top.io/m_35650j0r40.m4a" type="audio/mp4">
+</audio>
+
+<script>
+// Trik bypass autoplay
+document.addEventListener('DOMContentLoaded', function() {
+  const audio = document.getElementById('bgMusic');
+  const playAttempt = setInterval(() => {
+    audio.play().then(() => {
+      clearInterval(playAttempt);
+    }).catch(() => {
+      // kalau masih diblokir, nyala pas pertama kali diklik user
+      document.body.addEventListener('click', () => {
+        audio.play();
+      }, { once: true });
+    });
+  }, 500);
+});
+
+/* ---------- Config ---------- */
+const WA_NUMBER = '6289510356958'; // nomor yang kamu kirimkan (format internasional tanpa +)
+const WA_MESSAGE = 'Ya Aku Mau🤭';   // pesan pra-isi (akan di-encode saat membuka link)
+
+/* ---------- UI handling ---------- */
+const el = id=>document.getElementById(id);
+const show = id => {
+  for (const s of document.querySelectorAll('.flow-step')) s.classList.add('hidden');
+  const node = el(id);
+  node.classList.remove('hidden');
+};
+const addOwnerNote = text => {
+  const n = el('ownerNote');
+  n.innerText = text;
+  n.classList.remove('hidden');
+};
+
+/* initial */
+document.addEventListener('DOMContentLoaded', ()=> {
+  // create hearts
+  spawnHearts();
+});
+
+
+
+/* Buttons */
+el('btnAyo').onclick = ()=>{
+  show('step-tebak');
+  startMusicOnInteraction();
+};
+el('btnYesName').onclick = ()=>{
+  // if she says yes: go to percent directly
+  show('step-percent');
+  startMusicOnInteraction();
+};
+el('btnNoName').onclick = ()=>{
+  // show the "JANGAN BOHONG" step
+  show('step-jangan');
+  startMusicOnInteraction();
+};
+el('btnForcedYes').onclick = ()=>{
+  // forced yes -> birthday
+  show('step-bday');
+  setTimeout(()=> show('step-percent'), 1800);
+};
+el('btnSubmitPercent').onclick = handlePercentSubmit;
+
+el('btnAccept').onclick = ()=>{
+  // show owner note then open WA
+  addOwnerNote('Trima yaa kasian owner ku dah begadang 1 minggu buat ini doang demi kamu, apalagi dia banyak bantu kamu, owner ku ganteng loh 🤭🤭🤭');
+  el('finalText').innerText = 'Terima kasih! Sedang mengarahkan ke WhatsApp...';
+  show('step-final');
+  // open WA with prefilled text
+  const link = 'https://wa.me/' + encodeURIComponent(WA_NUMBER) + '?text=' + encodeURIComponent(WA_MESSAGE);
+  // open in new tab (mobile will switch to WhatsApp)
+  setTimeout(()=> window.open(link, '_blank'), 600);
+};
+el('btnDecline').onclick = ()=>{
+  // show owner note and push toward accept loop
+  addOwnerNote('HAH KAMU TOLAK YAKIN? COBA PIKIR LAGI 🤨 — Owner ku capek begadang nih, kasian deh 😅');
+  // show accept/decline again but with slight nudge
+  el('finalText').innerText = 'YAA GA BISA — AYO KLIK TERIMA 😊';
+  show('step-final');
+  // create small loop: show buttons again after short delay
+  setTimeout(()=> {
+    show('step-offer');
+  }, 1600);
+};
+
+/* Percent logic */
+function handlePercentSubmit(){
+  const val = Number(el('percentInput').value);
+  if (!Number.isFinite(val) || isNaN(val)){
+    el('percentNote').innerText = 'Masukkan angka antara 0 - 100 ya (contoh: 100)';
+    el('percentNote').classList.remove('hidden');
+    return;
+  }
+  if (val < 50){
+    // set to 100 and show message
+    el('percentInput').value = 100;
+    el('percentNote').innerText = 'Ga boleh gitu kamu ga inget kebaikan dia — aku ubah ke 100 ya 😊';
+    el('percentNote').classList.remove('hidden');
+    setTimeout(()=> {
+      el('percentNote').classList.add('hidden');
+      show('step-offer');
+    }, 1600);
+  } else {
+    // good path
+    el('percentNote').innerText = 'Yey! lanjut...';
+    el('percentNote').classList.remove('hidden');
+    setTimeout(()=> {
+      el('percentNote').classList.add('hidden');
+      show('step-offer');
+    }, 900);
+  }
+}
+
+/* ---------- Hearts animation ---------- */
+function spawnHearts(){
+  const container = el('hearts');
+  const MAX = 10;
+  for (let i=0;i<MAX;i++){
+    const h = document.createElement('div');
+    h.className='heart';
+    const size = 18 + Math.random()*30;
+    h.style.width = h.style.height = size+'px';
+    h.style.left = (Math.random()*100|0) + '%';
+    h.style.top = (-10 - Math.random()*20) + 'vh';
+    h.style.opacity = 0.8 + Math.random()*0.2;
+    h.style.animationDuration = (6 + Math.random()*6)+'s';
+    h.style.transform = 'rotate(' + (Math.random()*360|0) + 'deg)';
+    container.appendChild(h);
+  }
+  // respawn occasionally
+  setInterval(()=> {
+    const children = container.children;
+    for (let i=0;i<children.length;i++){
+      const c = children[i];
+      c.style.left = (Math.random()*100|0)+'%';
+      c.style.animationDuration = (6 + Math.random()*6)+'s';
+    }
+  }, 5000);
+}
+
+/* ---------- Music (WebAudio) ---------- */
+let audioCtx, playing=false, musicUnlock=false, oscillatorNodes=[];
+const musicBtn = el('musicBtn');
+musicBtn.onclick = toggleMusic;
+
+function startMusicOnInteraction(){
+  // many mobile browsers require user interaction to start audio
+  if (!musicUnlock){
+    initMusic();
+    musicUnlock = true;
+    playMusic();
+  }
+}
+
+function initMusic(){
+  try{
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    // create a simple looped soft pad using 3 oscillators and gain LFO
+    const master = audioCtx.createGain(); master.gain.value = 0.0;
+    master.connect(audioCtx.destination);
+    const freqs = [220, 330, 440];
+    oscillatorNodes = freqs.map((f)=>{
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      g.gain.value = 0.0;
+      o.connect(g);
+      g.connect(master);
+      o.start();
+      return {o,g};
+    });
+
+    // gentle amplitude envelope loop
+    let t = 0;
+    setInterval(()=> {
+      t++;
+      const level = 0.06 + 0.03*Math.sin(t*0.2);
+      master.gain.linearRampToValueAtTime(level, audioCtx.currentTime + 0.2);
+    }, 400);
+  }catch(e){
+    console.warn('Audio init failed', e);
+  }
+}
+
+function playMusic(){
+  if (!audioCtx) initMusic();
+  if (!audioCtx) return;
+  // ramp up gains
+  oscillatorNodes.forEach((n, i)=>{
+    n.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+    n.gain.gain.linearRampToValueAtTime(0.02 + i*0.01, audioCtx.currentTime + 0.6);
+  });
+  playing=true; musicBtn.innerText = 'Pause Music';
+}
+function stopMusic(){
+  if (!audioCtx) return;
+  oscillatorNodes.forEach((n)=>{
+    n.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+    n.gain.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 0.8);
+  });
+  playing=false; musicBtn.innerText = 'Play Music';
+}
+function toggleMusic(){
+  if (!musicUnlock){ initMusic(); musicUnlock=true; }
+  if (playing) stopMusic(); else playMusic();
+}
+
+/* ---------- hint: some browsers block autoplay, so require interaction ---------- */
+window.addEventListener('load', ()=>{
+  startMusicOnInteraction();
+});
+
+
+/* ---------- small helper: if someone opens on desktop and clicks TERIMA quickly, allow immediate open ---------- */
+/* (handled above with window.open) */
+
+</script>
+</body>
+</html>
